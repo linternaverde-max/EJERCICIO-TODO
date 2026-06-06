@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Gestor de Tareas | Práctica DOM</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+        <h1>Task<span>Flow</span></h1>
+      </div>
+      <p class="subtitle">Proyecto práctico para aprender a gestionar elementos en la interfaz</p>
+    </header>
+
+    <main class="app-layout">
+      <!-- Input Panel -->
+      <section class="panel-input card">
+        <h2>Añadir Nueva Tarea</h2>
+        <form id="todo-form">
+          <div class="form-group">
+            <label for="todo-input">¿Qué tienes pendiente?</label>
+            <input type="text" id="todo-input" placeholder="Ej. Aprender delegación de eventos..." required autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="priority-select">Prioridad</label>
+            <select id="priority-select">
+              <option value="baja">Baja (Azul)</option>
+              <option value="media" selected>Media (Naranja)</option>
+              <option value="alta">Alta (Roja)</option>
+            </select>
+          </div>
+
+          <button type="submit" id="btn-add">
+            Añadir Tarea
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- List Panel -->
+      <section class="panel-list card">
+        <div class="list-header">
+          <h2>Lista de Pendientes</h2>
+          <span class="badge" id="task-counter">0 tareas</span>
+        </div>
+
+        <!-- Filter controls -->
+        <div class="filter-controls">
+          <button class="filter-btn active" data-filter="all">Todas</button>
+          <button class="filter-btn" data-filter="pending">Pendientes</button>
+          <button class="filter-btn" data-filter="completed">Completadas</button>
+        </div>
+
+        <!-- Empty state placeholder -->
+        <div class="empty-state" id="empty-state">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+          </svg>
+          <p>No hay tareas que mostrar. ¡Añade una arriba!</p>
+        </div>
+
+        <!-- Dynamic List Container -->
+        <ul class="todo-list" id="todo-list">
+          <!-- Las tareas se inyectarán aquí de forma dinámica -->
+        </ul>
+
+        <!-- Footer actions -->
+        <div class="list-footer hidden" id="list-footer">
+          <button id="btn-clear-completed" class="btn-text">Limpiar Completadas</button>
+          <button id="btn-clear-all" class="btn-text btn-danger">Borrar Todo</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Help Alert (Guiding the Student) -->
+    <section class="help-card card">
+      <h3>🚀 Tu Objetivo de Aprendizaje</h3>
+      <p>Abre el archivo <a href="file:///Users/oscarcaloca/HERD/EJERCICIO%20TODO/app.js">EJERCICIO TODO/app.js</a> en tu editor. Encontrarás comentarios con la etiqueta <code>// TODO</code>. Tu meta es completar el código de ese archivo para hacer que esta lista de tareas cobre vida (añadir tareas, tacharlas como completadas, contarlas, borrarlas y guardarlas en <code>localStorage</code>).</p>
+      <div class="instructions-links">
+        <a href="file:///Users/oscarcaloca/HERD/guia_aprendizaje_dom.md" class="btn-link">Ver Guía y Ejemplos de Código</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
